@@ -1,0 +1,94 @@
+{
+  "skill_name": "patent-fto-strategist",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "我們公司準備推出一款智慧型穿戴心率監測手環（SmartBand Pro），技術特徵如下：\n\n[目標產品規格]\n- 使用PPG（光電容積脈搏波描記法）感測器量測心率，LED波長為530nm（綠光）\n- 演算法採用FFT頻域分析，每0.5秒採樣一次，輸出平均心率\n- 透過BLE 5.0傳輸數據至配對手機App\n- 鋰聚合物電池，待機時間72小時\n\n[對手專利清單]\n專利A：TW201812573（Apple / Fitbit競爭者所有）\n獨立項1：一種心率監測裝置，包含：(a)一光源，發射波長介於500-570nm之光線；(b)一光感測器，接收反射光並產生光電信號；(c)一處理器，對光電信號進行頻域分析以計算心率；以及(d)一無線傳輸模組，傳輸心率數據至外部裝置。\n\n[公司自有專利]\n- TW109100001：一種可穿戴生理信號擷取裝置，其特徵為採用多波長LED（含530nm及940nm）進行SpO2與心率同步量測，申請日2020/01/02。\n- TW109200002：一種低功耗藍牙傳輸節能方法，包含根據心率穩定度動態調整BLE廣播間隔之步驟，申請日2020/06/15。\n\n請做FTO分析並產出報告。",
+      "expected_output": "完整的 FTO 報告，包含：(1)執行摘要，(2)產品技術特徵拆解（至少4個要件），(3) Claim Chart 比對表，判定 TW201812573 為 High Risk 並說明理由，(4)自有專利反制分析（評估 TW109100001 和 TW109200002 的防禦/攻擊潛力），(5)行動建議含至少一個 design-around 方案",
+      "files": [],
+      "assertions": [
+        {
+          "id": "has_executive_summary",
+          "description": "報告包含執行摘要章節，以商業語言描述整體風險",
+          "type": "contains_section"
+        },
+        {
+          "id": "has_claim_chart",
+          "description": "報告包含 Claim Chart 表格，且針對 TW201812573 明確標示風險等級",
+          "type": "contains_section"
+        },
+        {
+          "id": "high_risk_identified",
+          "description": "正確識別 TW201812573 為 High Risk（產品的 530nm LED、PPG、FFT 頻域分析、BLE 傳輸均符合對手 Claim 四要件）",
+          "type": "reasoning_quality"
+        },
+        {
+          "id": "design_around_provided",
+          "description": "提供至少一個具體可執行的規避設計建議（例如調整波長至 570nm 以外、改用時域分析等）",
+          "type": "actionability"
+        },
+        {
+          "id": "own_patent_analyzed",
+          "description": "分析公司自有專利 TW109100001 或 TW109200002 的防禦/籌碼潛力",
+          "type": "completeness"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "我們在開發一款工業用影像辨識系統，只有對手專利，公司目前沒有自有專利。\n\n[目標產品規格]\n- 採用卷積神經網路（CNN）進行瑕疵偵測，模型為 ResNet-50 架構\n- 輸入解析度 1920x1080，推論速度 < 50ms/frame\n- 使用 NVIDIA GPU 進行邊緣運算，部署於產線終端設備\n- 偵測類別：刮痕、凹陷、異物、色差，共4類\n\n[對手專利清單]\n專利X：US10,987,654（某德國機器視覺大廠）\n獨立項1：A system for industrial defect detection comprising: (a) an image capture device capturing images of a surface under inspection; (b) a neural network processor executing a convolutional neural network model trained on defect images; (c) a classification module outputting defect categories and confidence scores; and (d) an alert module triggering an alarm when confidence score exceeds a predetermined threshold.\n\n專利Y：US11,234,567（同一大廠）\n獨立項1：A method for real-time defect inspection comprising: receiving an input image at a resolution of at least 1080p; applying a deep learning model to extract feature maps; and generating a defect map indicating location and type of defects within 100 milliseconds per frame.\n\n無自有專利。\n\n請分析我們上市這個產品的侵權風險。",
+      "expected_output": "FTO 報告明確說明缺少自有專利的情況，正確評估兩件對手專利的風險等級（US10,987,654 可能 High Risk，US11,234,567 因 50ms < 100ms 可能 Low Risk），並在第4節說明無自有專利可供反制，在第5節給出具體 design-around 建議",
+      "files": [],
+      "assertions": [
+        {
+          "id": "handles_no_own_patent",
+          "description": "報告中清楚說明沒有自有專利，第4節適當調整（說明無防禦籌碼的情況）而非假造分析",
+          "type": "accuracy"
+        },
+        {
+          "id": "two_patents_analyzed",
+          "description": "兩件對手專利都有獨立的 Claim Chart 比對行",
+          "type": "completeness"
+        },
+        {
+          "id": "resolution_threshold_noted",
+          "description": "對 US11,234,567 的 100ms 時間門檻與我方 50ms 的差異有明確分析（50ms < 100ms 表示時間要求更嚴，但仍在範圍內）",
+          "type": "reasoning_quality"
+        },
+        {
+          "id": "design_around_for_neural_network",
+          "description": "提供針對 CNN/神經網路相關 Claim 的具體規避建議（例如改用非 CNN 架構、或調整分類模組的觸發邏輯）",
+          "type": "actionability"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "我們公司有一個新型電池管理系統（BMS）想要評估上市風險，同時我想知道我們的自有專利對競爭對手有沒有反制效果。\n\n[目標產品規格]\n- 多芯鋰電池組平衡充電控制器\n- 採用被動平衡（Passive Balancing）技術，透過電阻消耗多餘電量\n- SOC（State of Charge）估算採用擴展卡爾曼濾波器（EKF）演算法\n- 支援 CAN Bus 通訊協定，傳輸電池狀態數據\n\n[對手專利清單]\n專利P：TW202112345（某韓國電池大廠）\n獨立項1：一種電池管理系統，包括：(a)一電池組，包含複數個串聯鋰電池芯；(b)一主動平衡電路，採用電感或電容進行能量轉移以平衡各電池芯電量；(c)一狀態估測單元，採用卡爾曼濾波器估算電池荷電狀態；及(d)一通訊介面。\n\n[公司自有專利]\n- TW108300001：一種被動平衡充電電路拓撲，其特徵為採用多段式電阻切換陣列實現精準電量耗散控制，申請日2019/03/10。\n- TW110400002：一種適用於鋰電池組的擴展卡爾曼濾波器SOC估算方法，加入溫度補償係數以提升低溫準確性，申請日2021/04/22。\n\n幫我做完整的 FTO 分析，重點也要評估我的自有專利對對方有無反制效果。",
+      "expected_output": "完整 FTO 報告，正確判斷專利P為 Low Risk（因為對手 Claim 要求「主動平衡」，而我方使用「被動平衡」，缺少要件b），並在自有專利分析中評估 TW110400002 是否可對對手的 EKF 方法構成反制籌碼",
+      "files": [],
+      "assertions": [
+        {
+          "id": "passive_vs_active_distinction",
+          "description": "正確識別「被動平衡（Passive Balancing）」vs「主動平衡（Active Balancing）」的技術差異，並以此判定專利P的風險等級為 Low",
+          "type": "reasoning_quality"
+        },
+        {
+          "id": "own_patent_counter_analysis",
+          "description": "針對 TW110400002 評估其是否可作為對韓國大廠的攻擊性籌碼（對方使用 EKF 是否踩到我方 Claim）",
+          "type": "reasoning_quality"
+        },
+        {
+          "id": "complete_five_sections",
+          "description": "報告包含完整的五個章節：執行摘要、技術特徵拆解、Claim Chart、自有專利反制、行動建議",
+          "type": "completeness"
+        },
+        {
+          "id": "disclaimer_present",
+          "description": "報告末尾包含免責聲明，說明此為初步評估非正式法律意見",
+          "type": "compliance"
+        }
+      ]
+    }
+  ]
+}
